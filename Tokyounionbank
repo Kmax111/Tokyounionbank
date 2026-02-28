@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1f2e">
+    <title>Tokyo Union Bank - Secure Banking</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        :root {
+            --primary: #1a1f2e;
+            --secondary: #2d3748;
+            --accent: #3182ce;
+            --success: #38a169;
+            --danger: #e53e3e;
+            --gold: #d69e2e;
+            --text: #f7fafc;
+            --text-muted: #a0aec0;
+            --warning: #ed8936;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a202c 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            position: relative;
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1a1f2e 0%, #0d1117 100%);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+        
+        /* Email Verification Banner */
+        .email-banner {
+            background: linear-gradient(135deg, var(--warning) 0%, #c05621 100%);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .email-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .banner-icon {
+            font-size: 20px;
+        }
+        
+        .banner-text {
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .banner-close {
+            background: rgba(0,0,0,0.2);
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 40px 25px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+        
+        .bank-logo {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b7791f 100%);
+            border-radius: 22px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.3);
+        }
+        
+        .bank-name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .bank-name-jp {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+        
+        .login-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 18px;
+        }
+        
+        .input-label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-field {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px 45px 15px 15px;
+            color: var(--text);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, #2c5282 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(49, 130, 206, 0.4);
+            transition: transform 0.2s;
+        }
+        
+        .login-button:active {
+            transform: scale(0.98);
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        
+        .login-options a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Email Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 380px;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent) 0%, #2c5282 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .email-display {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 14px;
+            color: var(--accent);
+            word-break: break-all;
+        }
+        
+        .code-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .code-input {
+            width: 50px;
+            height: 55px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+        
+        .code-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .resend-code {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .resend-code a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .modal-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, #2c5282 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d1117 100%);
+            padding: 50px 20px 30px;
+            position: relative;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b7791f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1a202c;
+            font-size: 16px;
+        }
+        
+        .user-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .user-email {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .email-verified {
+            color: var(--success);
+            font-size: 12px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        .icon-btn:active {
+            transform: scale(0.95);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 18px;
+            height: 18px;
+            background: var(--danger);
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 2px solid var(--primary);
+        }
+        
+        .balance-section {
+            position: relative;
+        }
+        
+        .balance-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .total-balance {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+        
+        .balance-conversion {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .currency-badge {
+            background: rgba(56, 161, 105, 0.2);
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 20px;
+            margin-top: -15px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .action-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 15px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .action-card:active {
+            transform: scale(0.95);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.2) 0%, rgba(49, 130, 206, 0.05) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto 8px;
+            border: 1px solid rgba(49, 130, 206, 0.2);
+        }
+        
+        .action-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        
+        .view-all {
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Account Card */
+        .account-card {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+        
+        .account-type {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        
+        .account-name {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        
+        .card-chip {
+            width: 36px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b7791f 100%);
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            border: 1px solid rgba(0,0,0,0.3);
+            border-radius: 4px;
+        }
+        
+        .card-balance {
+            margin-bottom: 18px;
+        }
+        
+        .balance-amount {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .balance-yen {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .copy-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        
+        /* Email Settings Card */
+        .settings-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .settings-item:first-child {
+            padding-top: 0;
+        }
+        
+        .settings-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .settings-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(49, 130, 206, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .settings-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .settings-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .toggle-switch {
+            width: 50px;
+            height: 28px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .toggle-switch.active {
+            background: var(--accent);
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .toggle-switch.active::after {
+            transform: translateX(22px);
+        }
+        
+        /* Transactions */
+        .transaction-list {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-item:active {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .transaction-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        
+        .transaction-icon.income {
+            background: rgba(56, 161, 105, 0.15);
+            color: var(--success);
+        }
+        
+        .transaction-icon.expense {
+            background: rgba(229, 62, 62, 0.15);
+            color: var(--danger);
+        }
+        
+        .transaction-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .transaction-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .transaction-date {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .transaction-amount {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        
+        .amount {
+            font-weight: 700;
+            font-size: 15px;
+        }
+        
+        .amount.positive {
+            color: var(--success);
+        }
+        
+        .amount.negative {
+            color: var(--danger);
+        }
+        
+        .amount-yen {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        
+        /* Email Notification Badge */
+        .email-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(49, 130, 206, 0.2);
+            color: var(--accent);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: rgba(26, 31, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 10px 0 25px;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .nav-item.active .nav-icon {
+            color: var(--accent);
+        }
+        
+        .nav-item.active .nav-label {
+            color: var(--accent);
+        }
+        
+        .nav-icon {
+            font-size: 22px;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        
+        .nav-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .nav-item:active {
+            transform: scale(0.9);
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            flex-direction: column;
+        }
+        
+        .loading-overlay.active {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 45px;
+            height: 45px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Email Verification Banner -->
+        <div class="email-banner" id="emailBanner" style="display: none;">
+            <div class="banner-content">
+                <span class="banner-icon">✉️</span>
+                <span class="banner-text">Verify your email for enhanced security</span>
+            </div>
+            <button class="banner-close" onclick="closeBanner()">×</button>
+        </div>
+        
+        <!-- Login Screen -->
+        <div class="login-screen" id="loginScreen">
+            <div class="login-header">
+                <div class="bank-logo">🏦</div>
+                <div class="bank-name">Tokyo Union Bank</div>
+                <div class="bank-name-jp">東京ユニオン銀行</div>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <label class="input-label">Email / メール</label>
+                    <div class="input-wrapper">
+                        <input type="email" class="input-field" id="email" placeholder="your@email.com" value="satoshi.tanaka@email.com">
+                        <span class="input-icon">✉️</span>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Password / パスワード</label>
+                    <div class="input-wrapper">
+                        <input type="password" class="input-field" id="password" placeholder="••••••••" value="••••••••">
+                        <button class="toggle-password" onclick="togglePassword()">👁</button>
+                    </div>
+                </div>
+                
+                <button class="login-button" onclick="login()">
+                    Sign In / ログイン
+                </button>
+                
+                <div class="login-options">
+                    <a href="#" onclick="showEmailModal()">Verify Email</a>
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Email Verification Modal -->
+        <div class="modal-overlay" id="emailModal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeEmailModal()">×</button>
+                <div class="modal-icon">✉️</div>
+                <div class="modal-title">Verify Email</div>
+                <div class="modal-subtitle">We've sent a 6-digit code to your email address</div>
+                
+                <div class="email-display" id="modalEmail">satoshi.tanaka@email.com</div>
+                
+                <div class="code-inputs">
+                    <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this, 0)">
+                    <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this, 1)">
+                    <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this, 2)">
+                    <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this, 3)">
+                    <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this, 4)">
+                    <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this, 5)">
+                </div>
+                
+                <div class="resend-code">
+                    Didn't receive it? <a href="#" onclick="resendCode()">Resend Code</a>
+                </div>
+                
+                <button class="modal-button" onclick="verifyCode()">Verify & Continue</button>
+            </div>
+        </div>
+        
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="dashboard-header">
+                <div class="header-top">
+                    <div class="user-info">
+                        <div class="user-avatar">ST</div>
+                        <div class="user-details">
+                            <h3>Satoshi Tanaka</h3>
+                            <div class="user-email">
+                                <span>satoshi.tanaka@email.com</span>
+                                <span class="email-verified" id="verifiedBadge" style="display: none;">✓ Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <div class="icon-btn" onclick="showEmailSettings()">
+                            ✉️
+                            <span class="notification-badge" id="emailBadge">1</span>
+                        </div>
+                        <div class="icon-btn" onclick="logout()">⚙️</div>
+                    </div>
+                </div>
+                
+                <div class="balance-section">
+                    <div class="balance-label">
+                        <span>Total Balance / 総残高</span>
+                    </div>
+                    <div class="total-balance" id="totalBalance">$980,000.00</div>
+                    <div class="balance-conversion">
+                        <span class="currency-badge">USD</span>
+                        <span>≈ ¥147,000,000 JPY</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <div class="action-card" onclick="showTransferModal()">
+                    <div class="action-icon">↗️</div>
+                    <div class="action-label">Send</div>
+                </div>
+                <div class="action-card" onclick="showToast('Receive via Email')">
+                    <div class="action-icon">↙️</div>
+                    <div class="action-label">Receive</div>
+                </div>
+                <div class="action-card" onclick="showToast('FX Alert Sent')">
+                    <div class="action-icon">💱</div>
+                    <div class="action-label">FX</div>
+                </div>
+                <div class="action-card" onclick="showEmailSettings()">
+                    <div class="action-icon">⚙️</div>
+                    <div class="action-label">Email</div>
+                </div>
+            </div>
+            
+            <!-- Email Settings Section -->
+            <div class="section" id="emailSettingsSection" style="display: none;">
+                <div class="section-header">
+                    <div class="section-title">Email Settings / メール設定</div>
+                </div>
+                
+                <div class="settings-card">
+                    <div class="settings-item">
+                        <div class="settings-info">
+                            <div class="settings-icon">🔔</div>
+                            <div class="settings-text">
+                                <h4>Transaction Alerts</h4>
+                                <p>Email for every transaction</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div class="settings-info">
+                            <div class="settings-icon">📊</div>
+                            <div class="settings-text">
+                                <h4>Monthly Statements</h4>
+                                <p>Auto-send monthly reports</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div class="settings-info">
+                            <div class="settings-icon">🔒</div>
+                            <div class="settings-text">
+                                <h4>Security Alerts</h4>
+                                <p>Login and security emails</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div class="settings-info">
+                            <div class="settings-icon">💰</div>
+                            <div class="settings-text">
+                                <h4>Large Transfer Confirm</h4>
+                                <p>Email verification for >$10k</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Account -->
+            <div class="section" id="accountSection">
+                <div class="section-header">
+                    <div class="section-title">Main Account / 主要口座</div>
+                    <a href="#" class="view-all">Details →</a>
+                </div>
+                
+                <div class="account-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="account-type">Premium Savings</div>
+                            <div class="account-name">Platinum Account</div>
+                        </div>
+                        <div class="card-chip"></div>
+                    </div>
+                    
+                    <div class="card-balance">
+                        <div class="balance-amount">$980,000.00</div>
+                        <div class="balance-yen">¥147,000,000</div>
+                    </div>
+                    
+                    <div class="card-number">
+                        <span>•••• •••• •••• 8842</span>
+                        <button class="copy-btn" onclick="copyNumber()">COPY</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transactions -->
+            <div class="section" id="transactionsSection">
+                <div class="section-header">
+                    <div class="section-title">Recent Activity / 最近の取引</div>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                
+                <div class="transaction-list">
+                    <div class="transaction-item" onclick="showToast('Email receipt sent')">
+                        <div class="transaction-icon income">↓</div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Wire Transfer Received</div>
+                            <div class="transaction-date">Today, 09:42 AM</div>
+                        </div>
+                        <div class="transaction-amount">
+                            <div class="amount positive">+$50,000.00</div>
+                            <div class="amount-yen">¥7,500,000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon expense">↑</div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Mitsubishi Estate Co.</div>
+                            <div class="transaction-date">Yesterday, 2:30 PM</div>
+                        </div>
+                        <div class="transaction-amount">
+                            <div class="amount negative">-$12,500.00</div>
+                            <div class="amount-yen">¥1,875,000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon expense">↑</div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Tokyo Stock Exchange</div>
+                            <div class="transaction-date">Feb 26, 10:15 AM</div>
+                        </div>
+                        <div class="transaction-amount">
+                            <div class="amount negative">-$85,000.00</div>
+                            <div class="amount-yen">¥12,750,000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon income">↓</div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Interest Payment</div>
+                            <div class="transaction-date">Feb 25, 00:00 AM</div>
+                        </div>
+                        <div class="transaction-amount">
+                            <div class="amount positive">+$1,240.00</div>
+                            <div class="amount-yen">¥186,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Nav -->
+            <div class="bottom-nav">
+                <div class="nav-item active" onclick="switchTab(this, 'home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-label">Home</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, 'cards')">
+                    <div class="nav-icon">💳</div>
+                    <div class="nav-label">Cards</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, 'email')">
+                    <div class="nav-icon">✉️</div>
+                    <div class="nav-label">Inbox</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, 'analytics')">
+                    <div class="nav-icon">📊</div>
+                    <div class="nav-label">Stats</div>
+                </div>
+                <div class="nav-item" onclick="switchTab(this, 'menu')">
+                    <div class="nav-icon">☰</div>
+                    <div class="nav-label">Menu</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <div class="loading-text">Authenticating...</div>
+        </div>
+        
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <span id="toastIcon">✓</span>
+            <span id="toastMessage">Notification</span>
+        </div>
+    </div>
+
+    <script>
+        let isEmailVerified = false;
+        let userEmail = 'satoshi.tanaka@email.com';
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if email is filled
+            const emailInput = document.getElementById('email');
+            emailInput.addEventListener('input', function(e) {
+                userEmail = e.target.value;
+            });
+        });
+        
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁';
+            }
+        }
+        
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                showToast('⚠️ Please enter email and password');
+                return;
+            }
+            
+            // Email validation
+            if (!email.includes('@')) {
+                showToast('⚠️ Please enter valid email');
+                return;
+            }
+            
+            document.getElementById('loadingOverlay').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.remove('active');
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                
+                // Update email display
+                document.querySelector('.user-email span').textContent = email;
+                
+                // Show verification banner if not verified
+                if (!isEmailVerified) {
+                    document.getElementById('emailBanner').style.display = 'flex';
+                } else {
+                    document.getElementById('verifiedBadge').style.display = 'inline';
+                    document.getElementById('emailBadge').style.display = 'none';
+                }
+                
+                animateBalance();
+                showToast('✓ Welcome back! Check your email for updates');
+                
+                // Simulate email notification
+                setTimeout(() => {
+                    showToast('📧 New statement available in email');
+                }, 3000);
+            }, 1500);
+        }
+        
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            showToast('✓ Logged out. Email confirmation sent');
+        }
+        
+        // Email Modal Functions
+        function showEmailModal() {
+            document.getElementById('modalEmail').textContent = userEmail;
+            document.getElementById('emailModal').classList.add('active');
+            // Focus first input
+            setTimeout(() => {
+                document.querySelectorAll('.code-input')[0].focus();
+            }, 100);
+        }
+        
+        function closeEmailModal() {
+            document.getElementById('emailModal').classList.remove('active');
+        }
+        
+        function moveToNext(input, index) {
+            if (input.value.length === 1) {
+                const inputs = document.querySelectorAll('.code-input');
+                if (index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            }
+        }
+        
+        function resendCode() {
+            showToast('📧 Verification code resent to ' + userEmail);
+        }
+        
+        function verifyCode() {
+            const inputs = document.querySelectorAll('.code-input');
+            let code = '';
+            inputs.forEach(input => code += input.value);
+            
+            if (code.length === 6) {
+                isEmailVerified = true;
+                closeEmailModal();
+                showToast('✓ Email verified successfully!');
+                
+                // Update UI
+                if (document.getElementById('dashboard').style.display === 'block') {
+                    document.getElementById('verifiedBadge').style.display = 'inline';
+                    document.getElementById('emailBanner').style.display = 'none';
+                    document.getElementById('emailBadge').style.display = 'none';
+                }
+                
+                // Clear inputs
+                inputs.forEach(input => input.value = '');
+            } else {
+                showToast('⚠️ Please enter complete code');
+            }
+        }
+        
+        function closeBanner() {
+            document.getElementById('emailBanner').style.display = 'none';
+        }
+        
+        function showEmailSettings() {
+            // Hide other sections
+            document.getElementById('accountSection').style.display = 'none';
+            document.getElementById('transactionsSection').style.display = 'none';
+            document.getElementById('emailSettingsSection').style.display = 'block';
+            
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        }
+        
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+            const isActive = element.classList.contains('active');
+            const settingName = element.closest('.settings-item').querySelector('h4').textContent;
+            showToast(isActive ? `✓ ${settingName} enabled` : `✗ ${settingName} disabled`);
+            
+            // Simulate email preference update
+            if (isActive) {
+                setTimeout(() => {
+                    showToast(`📧 Confirmation sent to ${userEmail}`);
+                }, 1000);
+            }
+        }
+        
+        function animateBalance() {
+            const element = document.getElementById('totalBalance');
+            const duration = 1500;
+            const end = 980000;
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const current = 0 + (end - 0) * easeOutQuart;
+                
+                element.textContent = '$' + current.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+        
+        function copyNumber() {
+            navigator.clipboard.writeText('8842').then(() => {
+                showToast('✓ Account number copied to clipboard');
+            });
+        }
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message.replace(/[✓✗⚠️📧]/g, '').trim();
+            
+            // Set icon based on message
+            const icon = message.includes('✓') ? '✓' : 
+                        message.includes('⚠️') ? '⚠️' : 
+                        message.includes('📧') ? '📧' : '✓';
+            document.getElementById('toastIcon').textContent = icon;
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        function switchTab(element, tab) {
+            // Reset sections
+            document.getElementById('accountSection').style.display = 'block';
+            document.getElementById('transactionsSection').style.display = 'block';
+            document.getElementById('emailSettingsSection').style.display = 'none';
+            
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            if (tab === 'email') {
+                showToast('📧 3 unread emails');
+                showEmailSettings();
+            } else if (tab !== 'home') {
+                showToast(tab.charAt(0).toUpperCase() + tab.slice(1) + ' coming soon');
+            }
+        }
+        
+        function showTransferModal() {
+            if (!isEmailVerified) {
+                showToast('⚠️ Please verify email for transfers');
+                setTimeout(() => showEmailModal(), 1000);
+            } else {
+                showToast('📧 Transfer confirmation required via email');
+            }
+        }
+        
+        // Prevent zoom
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Haptic feedback
+        document.querySelectorAll('button, .action-card, .transaction-item, .nav-item, .toggle-switch').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                if (navigator.vibrate) navigator.vibrate(10);
+            });
+        });
+    </script>
+</body>
+</html>
